@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device‑width, initial‑scale=1">
+  <title>Red Carpet 2025</title>
+  <style>
+    body {
+      margin: 0; padding: 0;
+      background-colour: rgba(255,255,255,0.9);
+        no‑repeat center center fixed;
+      background-size: cover;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      height: 100vh;
+      color: #FFDAB9;
+      text-align: center;
+      font-family: Arial, sans‑serif;
+    }
+    h1 {
+      font-size: 90px;
+      margin-bottom: 30px;
+    }
+    .content-box {
+      display: none;
+      background: rgba(255,255,255,0.9);
+      padding: 20px;
+      border-radius: 10px;
+      color: #333;
+      max-width: 90%;
+      margin: 20px;
+    }
+    #poemBox p {
+      font-size: 20px;
+      line-height: 1.4;
+      background: linear-gradient(to right, black, lightblue, pink, darkblue, gold, #FFDAB9);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    button {
+      padding: 12px 24px;
+      font-size: 20px;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      margin: 10px;
+    }
+    #modalOverlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    #modalContent {
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      text-align: center;
+      max-width: 80%;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Red Carpet 2025</h1>
+
+  <button id="readPoemBtn">Read Poem Now</button>
+
+  <div id="modalOverlay">
+    <div id="modalContent"></div>
+  </div>
+
+  <div id="poemBox" class="content-box">
+    <p>
+      On the velvet edge where lights converge,<br>
+      A path of crimson opens wide and clear,<br>
+      Each step a whisper in the hush of night,<br>
+      A shimmer of footsteps destined to appear.<br><br>
+
+      The flash of cameras, the hush of awe,<br>
+      Your silhouette in silver‑dreamed attire,<br>
+      A hush of hearts as you glide the carpet’s stretch,<br>
+      Embraced by glow, embraced by flickering fire.<br><br>
+
+      Beneath the chandeliers of hope and fame,<br>
+      The red beneath your feet becomes a stage,<br>
+      Where every dream can rise, and shadows fade,<br>
+      Where you become the tale, you become the page.<br><br>
+
+      So walk the path with courage in your heart,<br>
+      Let every fibre of your being shine,<br>
+      For on this red carpet, under spotlight’s art,<br>
+      You are the story, you are the design.<br>
+    </p>
+  </div>
+
+  <div id="readQuestionBox" class="content-box">
+    <p style="font-size:22px;">Have you read till now?</p>
+    <button id="readYesBtn">Yes</button>
+    <button id="readNoBtn">No</button>
+  </div>
+
+  <div id="viewQuestionBox" class="content-box">
+    <p style="font-size:22px;">What’s your view about this poem?</p>
+    <button id="viewFantasticBtn">Fantastic</button>
+    <button id="viewCanDoBtn">Can do better</button>
+    <button id="viewImpressedBtn">Impressed</button>
+  </div>
+
+  <div id="walkQuestionBox" class="content-box">
+    <p style="font-size:22px;">Will you walk the red carpet with me?</p>
+    <button id="walkYesBtn">Yes</button>
+    <button id="walkDefinitelyBtn">Definitely Yes</button>
+    <button id="walkMaybeBtn">Maybe Not</button>
+  </div>
+
+  <div id="resultBox" class="content-box" style="font-size:26px; font-weight:bold;"></div>
+
+  <script>
+    const readPoemBtn = document.getElementById('readPoemBtn');
+    const modalOverlay = document.getElementById('modalOverlay');
+    const modalContent = document.getElementById('modalContent');
+    const poemBox = document.getElementById('poemBox');
+    const readQuestionBox = document.getElementById('readQuestionBox');
+    const viewQuestionBox = document.getElementById('viewQuestionBox');
+    const walkQuestionBox = document.getElementById('walkQuestionBox');
+    const resultBox = document.getElementById('resultBox');
+
+    readPoemBtn.addEventListener('click', function(){
+      modalContent.innerHTML = "<p style='font-size:24px; color:#333;'>Here is the poem:</p><button id='modalContinueBtn' style='padding:10px 20px; font-size:18px; margin-top:20px;'>Continue</button>";
+      modalOverlay.style.display = 'flex';
+      document.getElementById('modalContinueBtn').addEventListener('click', function(){
+        modalOverlay.style.display = 'none';
+        poemBox.style.display = 'block';
+        setTimeout(() => {
+          readQuestionBox.style.display = 'block';
+        }, 500);
+      });
+    });
+
+    document.getElementById('readYesBtn').addEventListener('click', function(){
+      readQuestionBox.style.display = 'none';
+      viewQuestionBox.style.display = 'block';
+    });
+    document.getElementById('readNoBtn').addEventListener('click', function(){
+      readQuestionBox.style.display = 'none';
+      viewQuestionBox.style.display = 'block';
+    });
+
+    document.getElementById('viewFantasticBtn').addEventListener('click', function(){
+      viewQuestionBox.style.display = 'none';
+      resultBox.textContent = "I’m glad you love this poem.";
+      resultBox.style.display = 'block';
+      setTimeout(() => {
+        resultBox.style.display = 'none';
+        walkQuestionBox.style.display = 'block';
+      }, 1500);
+    });
+    document.getElementById('viewCanDoBtn').addEventListener('click', function(){
+      viewQuestionBox.style.display = 'none';
+      resultBox.textContent = "Sure, what changes you want me to add?";
+      resultBox.style.display = 'block';
+      // you could stop here if you want feedback only
+    });
+    document.getElementById('viewImpressedBtn').addEventListener('click', function(){
+      viewQuestionBox.style.display = 'none';
+      resultBox.textContent = "I’m glad you’re impressed.";
+      resultBox.style.display = 'block';
+      setTimeout(() => {
+        resultBox.style.display = 'none';
+        walkQuestionBox.style.display = 'block';
+      }, 1500);
+    });
+
+    document.getElementById('walkYesBtn').addEventListener('click', function(){
+      walkQuestionBox.style.display = 'none';
+      resultBox.textContent = "Thank you so much!";
+      resultBox.style.display = 'block';
+    });
+    document.getElementById('walkDefinitelyBtn').addEventListener('click', function(){
+      walkQuestionBox.style.display = 'none';
+      resultBox.textContent = "Thank you so much!";
+      resultBox.style.display = 'block';
+    });
+    document.getElementById('walkMaybeBtn').addEventListener('click', function(){
+      walkQuestionBox.style.display = 'none';
+      resultBox.textContent = "I appreciate your effort for reading it";
+      resultBox.style.display = 'block';
+    });
+  </script>
+
+</body>
+</html>
